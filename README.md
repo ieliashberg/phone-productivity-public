@@ -1,4 +1,4 @@
-# Phone Productivity
+# ThinkTwice
 
 Local-first iPhone Safari Web Extension packaged in a thin iOS app. The extension does the page work; the app mostly handles local configuration and shared storage.
 
