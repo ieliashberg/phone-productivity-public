@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "ThinkTwice",
+  "description": "Local-only Safari extension that tracks and intervenes on distracting short-form sites in mobile Safari.",
+  "version": "0.1.0",
+  "permissions": [
+    "storage",
+    "nativeMessaging"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "persistent": false
+  },
+  "host_permissions": [
+    "https://discord.com/*",
+    "*://youtube.com/*",
+    "*://www.youtube.com/*",
+    "*://m.youtube.com/*",
+    "*://instagram.com/*",
+    "*://www.instagram.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://youtube.com/*",
+        "*://www.youtube.com/*",
+        "*://m.youtube.com/*",
+        "*://instagram.com/*",
+        "*://www.instagram.com/*"
+      ],
+      "js": [
+        "daily-tracking.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

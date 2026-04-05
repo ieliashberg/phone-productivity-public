@@ -1,0 +1,12 @@
+LocalWebhookConfig.swift
+**/LocalWebhookConfig.swift
+.env
+.env.*
+.DS_Store
+DerivedData/
+build/
+node_modules/
+.build/
+*.xcuserstate
+xcuserdata/
+*.xcworkspace/xcuserdata/

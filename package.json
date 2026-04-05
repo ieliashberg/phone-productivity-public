@@ -1,0 +1,21 @@
+{
+  "name": "phone-productivity-app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:js": "node --test tests/dom/*.test.mjs tests/runtime/*.test.mjs tests/static/*.test.mjs tests/smoke/*.test.mjs",
+    "test:native": "env HOME=/tmp/phone-productivity/home XDG_CACHE_HOME=/tmp/phone-productivity/home/.cache XDG_CONFIG_HOME=/tmp/phone-productivity/home/.config SWIFTPM_MODULECACHE_OVERRIDE=/tmp/phone-productivity/module-cache CLANG_MODULE_CACHE_PATH=/tmp/phone-productivity/clang-cache swift test --disable-sandbox --scratch-path /tmp/phone-productivity/swiftpm",
+    "check:fast": "./scripts/check-fast.sh",
+    "check:all": "./scripts/check-all.sh",
+    "build:ios-smoke": "./scripts/build-ios-smoke.sh",
+    "smoke:mocked-e2e": "./scripts/smoke-mocked-e2e.sh",
+    "relay:discord": "node ./scripts/discord-relay.mjs",
+    "relay:tail": "./scripts/tail-discord-relay-log.sh",
+    "ios:list-devices": "./scripts/list-ios-devices.sh",
+    "ios:install-device": "./scripts/install-ios-device.sh",
+    "ios:open-url": "./scripts/open-device-url.sh"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

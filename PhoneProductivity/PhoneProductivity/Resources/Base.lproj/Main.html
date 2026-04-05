@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+
+    <link rel="stylesheet" href="../Style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="hero-card">
+            <h1 id="hero-title">Your last 7 days of usage</h1>
+        </section>
+
+        <section id="screen-dashboard" class="screen is-active" data-screen="dashboard">
+            <section class="card chart-card">
+                <div class="section-heading">
+                    <div>
+                        <h2>Last 7 days</h2>
+                    </div>
+                    <p id="dashboard-meta" class="meta-copy">Waiting for fresh totals.</p>
+                </div>
+
+                <div class="metric-strip" aria-label="Weekly summary">
+                    <article class="metric-pill">
+                        <span class="metric-label">This week</span>
+                        <strong id="week-total" class="metric-value">0m</strong>
+                    </article>
+                    <article class="metric-pill">
+                        <span class="metric-label">Average day</span>
+                        <strong id="week-average" class="metric-value">0m</strong>
+                    </article>
+                    <article class="metric-pill">
+                        <span class="metric-label">Short-form</span>
+                        <strong id="week-short-form" class="metric-value">0</strong>
+                    </article>
+                </div>
+
+                <div id="chart" class="chart" aria-label="Usage over the last week"></div>
+                <p id="chart-empty-state" class="empty-copy">No tracked media has been captured yet.</p>
+                <div id="platform-breakdown" class="platform-list" aria-label="Platform breakdown"></div>
+            </section>
+        </section>
+
+        <section id="screen-settings" class="screen" data-screen="settings">
+            <section class="card">
+                <div class="section-heading">
+                    <div>
+                        <h2>Current rules</h2>
+                    </div>
+                </div>
+
+                <div class="rule-list" aria-label="Current violation thresholds">
+                    <article class="rule-row">
+                        <span class="rule-name">First time warning</span>
+                        <strong class="rule-value">30 minutes</strong>
+                    </article>
+                    <article class="rule-row">
+                        <span class="rule-name">Time retrigger</span>
+                        <strong class="rule-value">15 more minutes</strong>
+                    </article>
+                    <article class="rule-row">
+                        <span class="rule-name">First short form content trigger</span>
+                        <strong class="rule-value">1 Short</strong>
+                    </article>
+                    <article class="rule-row">
+                        <span class="rule-name">Short form content retrigger</span>
+                        <strong class="rule-value">10 more Shorts</strong>
+                    </article>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="section-heading">
+                    <div>
+                        <h2>Config</h2>
+                    </div>
+                </div>
+
+                <div class="toggle-list" aria-label="Short-form visibility">
+                    <label class="toggle-row" for="hide-youtube-shorts">
+                        <span class="toggle-copy">
+                            <strong class="toggle-title">Hide YouTube Shorts</strong>
+                            <span class="toggle-description">Turn this off to show Shorts again in Safari.</span>
+                        </span>
+                        <input id="hide-youtube-shorts" class="toggle-control" type="checkbox" />
+                    </label>
+
+                    <label class="toggle-row" for="hide-instagram-reels">
+                        <span class="toggle-copy">
+                            <strong class="toggle-title">Hide Instagram Reels</strong>
+                            <span class="toggle-description">Turn this off to show Reels again in Safari.</span>
+                        </span>
+                        <input id="hide-instagram-reels" class="toggle-control" type="checkbox" />
+                    </label>
+                </div>
+
+                <label for="profile-name">Your name</label>
+                <input id="profile-name" type="text" autocomplete="name" spellcheck="false" placeholder="Your name" />
+
+                <label for="webhook-url">Notification URL</label>
+                <input id="webhook-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://discord.com/api/webhooks/... or https://notify.example.com/violations" />
+
+                <p id="settings-sync-status" class="status" data-kind="idle" hidden></p>
+            </section>
+        </section>
+
+        <nav class="tab-bar" aria-label="App sections">
+            <button id="tab-dashboard" type="button" class="tab-button is-active" data-screen="dashboard">Dashboard</button>
+            <button id="tab-settings" type="button" class="tab-button" data-screen="settings">Settings</button>
+        </nav>
+    </main>
+
+    <script src="../App.js"></script>
+</body>
+</html>
